@@ -6,7 +6,7 @@ from app.models.document import Document
 from app.services.auth_service import AuthService
 from app.services.document_service import DocumentService
 from app.config import settings
-from app.database import SessionLocal, Base, engine
+from app.database.database import SessionLocal, Base, engine
 
 SAMPLE_DOCS_DATA = [
     {
