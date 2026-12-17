@@ -6,6 +6,7 @@ from app.models.document import Document
 from app.services.auth_service import AuthService
 from app.services.document_service import DocumentService
 from app.config import settings
+from app.database import SessionLocal, Base, engine
 
 SAMPLE_DOCS_DATA = [
     {
@@ -208,3 +209,28 @@ def seed_college_documents(db: Session, admin_user: User) -> List[Dict]:
         print(f"  [OK] Indexed '{doc.title}' ({doc.chunk_count} chunks)")
 
     return seeded
+def main():
+    print("Initializing CampusAI database...")
+
+    Base.metadata.create_all(bind=engine)
+
+    db = SessionLocal()
+
+    try:
+        admin_user, student_user = seed_initial_users(db)
+
+        print("\nDemo accounts initialized successfully!")
+        print("Admin email:", admin_user.email)
+        print("Student email:", student_user.email)
+
+    except Exception as e:
+        db.rollback()
+        print("Seeding failed:", e)
+        raise
+
+    finally:
+        db.close()
+
+
+if __name__ == "__main__":
+    main()
